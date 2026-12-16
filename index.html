@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="sq" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fasada Prizren — Izolim Termik & Dekorativ</title>
+    <!-- Ngarkimi i Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ngarkimi i fontit Inter nga Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Ikonat Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        terracotta: {
+                            50: '#fff8f1',
+                            100: '#feecdc',
+                            500: '#d97706', // Amber/Terracotta kryesore
+                            600: '#b45309',
+                            700: '#92400e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Stile shtesë për rrëshqitësin Para/Pas dhe animacionet */
+        .before-after-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .before-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            z-index: 10;
+        }
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: #d97706;
+            z-index: 20;
+            cursor: ew-resize;
+            transform: translateX(-50%);
+        }
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #d97706;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 3px solid white;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- Navigimi (Header) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#ballina" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 bg-terracotta-500 rounded-xl flex items-center justify-center text-white shadow-lg group-hover:bg-terracotta-600 transition">
+                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span id="site-business-name" class="font-extrabold text-xl tracking-tight block leading-none uppercase">FASADA PRIZREN</span>
+                        <span id="site-tagline" class="text-xs text-slate-400 font-medium tracking-wider uppercase">Izolim Termik & Dekorativ</span>
+                    </div>
+                </a>
+
+                <!-- Menuja Desktop -->
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="#ballina" class="text-sm font-medium text-slate-300 hover:text-terracotta-500 transition">Ballina</a>
+                    <a href="#sherbimet" class="text-sm font-medium text-slate-300 hover:text-terracotta-500 transition">Shërbimet</a>
+                    <a href="#kalkulatori" class="text-sm font-medium text-slate-300 hover:text-terracotta-500 transition">Kalkulatori</a>
+                    <a href="#punimet" class="text-sm font-medium text-slate-300 hover:text-terracotta-500 transition">Punimet (Para & Pas)</a>
+                    <a href="#kontakti" class="px-5 py-2.5 bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+                        Kërko Ofertë Falas
+                    </a>
+                    <!-- Buton diskret Admin -->
+                    <button type="button" onclick="openAdminTrigger()" title="Paneli i Menaxhimit" class="p-2 rounded-lg text-slate-400 hover:text-terracotta-500 hover:bg-slate-800 transition flex items-center space-x-1.5 text-xs font-medium border border-transparent hover:border-slate-700">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        <span class="hidden lg:inline">Admin</span>
+                    </button>
+                </nav>
+
+                <!-- Butoni i Menusë Mobile -->
+                <div class="flex items-center space-x-2 md:hidden">
+                    <button type="button" onclick="openAdminTrigger()" title="Paneli i Menaxhimit" class="p-2 rounded-lg text-slate-400 hover:text-terracotta-500 hover:bg-slate-800">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menuja Mobile (Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#ballina" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-terracotta-500">Ballina</a>
+            <a href="#sherbimet" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-terracotta-500">Shërbimet</a>
+            <a href="#kalkulatori" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-terracotta-500">Kalkulatori i Çmimit</a>
+            <a href="#punimet" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-terracotta-500">Punimet (Para & Pas)</a>
+            <a href="#kontakti" class="mobile-link block w-full text-center px-4 py-3 bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold rounded-xl shadow">
+                Kërko Ofertë Falas
+            </a>
+        </div>
+    </header>
+
+    <!-- Seksioni Hero (Ballina) -->
+    <section id="ballina" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 bg-slate-900 text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/0f172a/334155?text=Fasada+Moderne+Prizren'" 
+                 alt="Shtëpi moderne me fasadë të izoluar" 
+                 class="w-full h-full object-cover opacity-25">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-slate-900/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-terracotta-500/20 border border-terracotta-500/30 text-terracotta-500 text-xs sm:text-sm font-semibold mb-6">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    <span id="hero-location-badge">Shërbim Profesional në Prizren dhe Rrethinë</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                    Mbrojtje Termike dhe <span class="text-terracotta-500">Estetikë Moderne</span> për Shtëpinë Tuaj.
+                </h1>
+                
+                <p class="text-lg sm:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl">
+                    Specializohemi në fasada termoizoluese me stiropor dhe lesh guri, dekorime arkitekturore (sims), si dhe punime të plota të brendshme me Knauf, glet dhe lyerje profesionale.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#kontakti" class="inline-flex items-center justify-center px-8 py-4 bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold rounded-xl shadow-lg shadow-terracotta-500/25 transition transform hover:-translate-y-0.5 text-base">
+                        <i data-lucide="ruler" class="w-5 h-5 mr-2"></i>
+                        Kërko Ofertë Falas
+                    </a>
+                    <a href="#punimet" class="inline-flex items-center justify-center px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl border border-slate-700 transition text-base">
+                        <i data-lucide="images" class="w-5 h-5 mr-2 text-terracotta-500"></i>
+                        Shiko Punimet
+                    </a>
+                </div>
+
+                <!-- Statistika të shpejta -->
+                <div class="grid grid-cols-3 gap-6 mt-14 pt-8 border-t border-slate-800/80 max-w-xl">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Materiale të Certifikuara</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-terracotta-500">-40%</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Kursim i Energjisë</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-white">10+ Vite</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Garanci në Punime</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seksioni i Shërbimeve -->
+    <section id="sherbimet" class="py-20 lg:py-28 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-terracotta-600 font-bold tracking-wider uppercase text-sm">Çfarë Ofrojmë</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Zgjidhje të Plota nga Jashtë dhe Brenda</h2>
+                <p class="text-slate-600 text-lg">Nga izolimi i jashtëm që mbron objektin tuaj në dimër e verë, deri te detajet moderne të enterierit me gips dhe ndriçim LED.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl hover:border-terracotta-500/40 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center mb-6 group-hover:bg-terracotta-500 group-hover:text-white transition">
+                            <i data-lucide="shield-check" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Termoizolim me Stiropor & Lesh Guri</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Sistem i plotë kapot me stiropor grafit ose të bardhë (EPS) dhe lesh guri. Ngjitje profesionale, tiplim, rrjetë dhe dy duar ngjitës.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-terracotta-600">
+                        <span>Efiçiencë maksimale energjetike</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl hover:border-terracotta-500/40 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center mb-6 group-hover:bg-terracotta-500 group-hover:text-white transition">
+                            <i data-lucide="layers" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Fasada Dekorative (Akrilike, Silikonike, Sims)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Shtresë përfundimtare (abrib) rezistente ndaj lagështisë dhe diellit. Punim i kornizave dekorative (sims) rreth dritareve dhe këndeve.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-terracotta-600">
+                        <span>Estetikë & Rezistencë ndaj motit</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl hover:border-terracotta-500/40 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center mb-6 group-hover:bg-terracotta-500 group-hover:text-white transition">
+                            <i data-lucide="sparkles" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Punime të Brendshme (Knauf, Glet & LED)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Tavane të varura me gips, mure ndarëse, mure dekorative për TV me relieve stiroduri, ndriçim i fshehur LED, gletim dhe ngjyrosje.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-terracotta-600">
+                        <span>Dizajn modern i enterierit</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-xl hover:border-terracotta-500/40 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center mb-6 group-hover:bg-terracotta-500 group-hover:text-white transition">
+                            <i data-lucide="paint-roller" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Renovime & Lyerje Fasadash</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Rifreskim i fasadave të vjetra, sanim i plasaritjeve, larje me presion dhe ngjyrosje me bojëra silikonike që nuk mbajnë pluhur apo myk.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-terracotta-600">
+                        <span>Pamje e re për objektet ekzistuese</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seksioni: Kalkulatori Interaktiv i Kostos (Me çmime dinamike nga Admin Panel) -->
+    <section id="kalkulatori" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-terracotta-500 font-bold tracking-wider uppercase text-sm">Llogaritje e Shpejtë</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Kalkulatori i Kostos së Fasadës</h2>
+                <p class="text-slate-400">Zgjidhni llojin e shërbimit dhe sipërfaqen në metra katrorë (m²) për të parë vlerësimin paraprak bazuar në çmimet aktuale.</p>
+            </div>
+
+            <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Kontrollet -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-3">1. Zgjidhni Llojin e Shërbimit:</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="service-options">
+                                <!-- Gjenerohet dinamikisht nga JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Sipërfaqja m2 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="sqm-range" class="text-sm font-semibold text-slate-300">2. Sipërfaqja e Përafërt (m²):</label>
+                                <div class="flex items-center bg-slate-900 border border-slate-700 rounded-lg px-3 py-1">
+                                    <input type="number" id="sqm-input" value="180" min="10" max="5000" class="w-20 bg-transparent text-right font-bold text-terracotta-500 focus:outline-none">
+                                    <span class="text-slate-400 text-sm ml-1">m²</span>
+                                </div>
+                            </div>
+                            <input type="range" id="sqm-range" min="10" max="1000" value="180" step="10" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-terracotta-500">
+                            <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                <span>10 m²</span>
+                                <span>250 m²</span>
+                                <span>500 m²</span>
+                                <span>1000+ m²</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rezultati -->
+                    <div class="lg:col-span-5 bg-slate-950 rounded-2xl p-6 sm:p-8 border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Vlerësimi Paraprak (Punë + Material)</span>
+                            <div class="mt-3 mb-2">
+                                <span id="price-estimate" class="text-4xl sm:text-5xl font-extrabold text-terracotta-500">€3,240</span>
+                            </div>
+                            <p id="price-per-sqm" class="text-sm text-slate-400 mb-6">€18 / m² × 180 m²</p>
+                            
+                            <ul class="space-y-2.5 text-xs text-slate-300 mb-8 border-t border-slate-800 pt-4">
+                                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-terracotta-500 mr-2 shrink-0"></i> Çmimet përditësohen nga paneli i menaxhimit</li>
+                                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-terracotta-500 mr-2 shrink-0"></i> Matja e saktë bëhet falas në vendngjarje</li>
+                                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-terracotta-500 mr-2 shrink-0"></i> Përfshin skelat dhe pastrimin e kantierit</li>
+                            </ul>
+                        </div>
+
+                        <button type="button" id="apply-calc-btn" class="w-full py-3.5 px-6 bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center">
+                            <span>Dërgo te Formulari i Kontaktit</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seksioni: Punimet Tona (Para & Pas + Galeria Dinamike) -->
+    <section id="punimet" class="py-20 lg:py-28 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-terracotta-600 font-bold tracking-wider uppercase text-sm">Portofoli Ynë</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Punimet Tona — Para & Pas</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl">Lëvizni shiritin në foton kryesore për të krahasuar para dhe pas, ose shfletoni galerinë tonë të projekteve.</p>
+                </div>
+
+                <!-- Filtrat e Galerisë -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white transition">Të gjitha</button>
+                    <button data-filter="Fasada" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">Fasada</button>
+                    <button data-filter="Dekor" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">Dekor</button>
+                    <button data-filter="Knauf & Enterier" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">Knauf & Enterier</button>
+                </div>
+            </div>
+
+            <!-- Rrëshqitësi Interaktiv Para / Pas -->
+            <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-slate-200 mb-14">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8">
+                        <div class="before-after-container rounded-2xl h-72 sm:h-96 w-full" id="ba-slider">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" 
+                                 onerror="this.src='https://placehold.co/1200x800/d97706/ffffff?text=PAS:+Fasada+e+Perfunduar'" 
+                                 alt="Pas punimit të fasadës" class="w-full h-full object-cover">
+                            <span class="absolute top-4 right-4 z-10 bg-terracotta-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">PAS PUNIMIT</span>
+
+                            <div class="before-image" id="ba-before-box">
+                                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80" 
+                                     onerror="this.src='https://placehold.co/1200x800/334155/ffffff?text=PARA:+Objekti+ne+Ndertim'" 
+                                     alt="Para punimit të fasadës" class="w-full h-full object-cover max-w-none" id="ba-before-img" style="filter: grayscale(85%) contrast(90%);">
+                                <span class="absolute top-4 left-4 bg-slate-900/90 text-white text-xs font-bold px-3 py-1 rounded-full shadow">PARA</span>
+                            </div>
+
+                            <div class="slider-handle" id="ba-handle">
+                                <div class="slider-button">
+                                    <i data-lucide="chevrons-left-right" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 space-y-4">
+                        <span class="inline-block px-3 py-1 bg-terracotta-50 text-terracotta-700 text-xs font-bold rounded-lg">Transformim Komplet</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Shtëpi Banimi 2-Katëshe (340 m²)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Izolim me stiropor 12cm, suva dekorative silikonike me rezistencë të lartë, dhe korniza dekorative (sims) rreth dritareve dhe ballkoneve.
+                        </p>
+                        <div class="pt-2 space-y-2 text-sm text-slate-700">
+                            <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                                <span class="text-slate-500">Lokacioni:</span>
+                                <span class="font-semibold">Lagjja Arbana, Prizren</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                                <span class="text-slate-500">Kohëzgjatja:</span>
+                                <span class="font-semibold">14 Ditë pune</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Materiali:</span>
+                                <span class="font-semibold">Stiropor 12cm + Silikon</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rrjeti i Projekteve (Gjenerohet dinamikisht nga localStorage) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                <!-- Kartat e projekteve shtohen me JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seksioni: Kontakti & Matje Falas -->
+    <section id="kontakti" class="py-20 lg:py-28 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Informacioni i Kontaktit (Dinamik) -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-terracotta-500 font-bold tracking-wider uppercase text-sm">Na Kontaktoni</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Kontakti & Matje Falas në Vendngjarje</h2>
+                        <p class="text-slate-300 leading-relaxed">
+                            Na telefononi ose na shkruani direkt në Viber/WhatsApp. Vijmë në objektin tuaj për matje të sakta dhe konsultim pa asnjë pagesë.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-terracotta-500 shrink-0">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400">Telefoni / Viber / WhatsApp</p>
+                                <a id="site-phone-link" href="tel:+38344000000" class="text-xl font-bold text-white hover:text-terracotta-500 transition">+383 44 000 000</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-terracotta-500 shrink-0">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400">Email</p>
+                                <a id="site-email-link" href="mailto:info@fasadaprizren.com" class="text-lg font-bold text-white hover:text-terracotta-500 transition">info@fasadaprizren.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-terracotta-500 shrink-0">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-400">Lokacioni</p>
+                                <p id="site-location-text" class="text-lg font-bold text-white">Prizren, Kosovë</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Butonat e Shpejtë WhatsApp, Viber & Thirrje (Dinamikë) -->
+                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <a id="btn-whatsapp" href="#" target="_blank" rel="noopener" class="py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow flex items-center justify-center transition text-sm">
+                            <i data-lucide="message-circle" class="w-4 h-4 mr-2"></i>
+                            WhatsApp
+                        </a>
+                        <a id="btn-viber" href="#" class="py-3.5 px-4 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl shadow flex items-center justify-center transition text-sm">
+                            <i data-lucide="phone-call" class="w-4 h-4 mr-2"></i>
+                            Viber
+                        </a>
+                        <a id="btn-call" href="#" class="py-3.5 px-4 bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold rounded-xl shadow flex items-center justify-center transition text-sm">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2"></i>
+                            Thirr
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulari Interaktiv -->
+                <div class="lg:col-span-7">
+                    <form id="quote-form" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-5">
+                        <h3 class="text-2xl font-bold text-slate-900">Kërko Ofertë & Matje Falas</h3>
+                        <p class="text-sm text-slate-500">Plotësoni të dhënat dhe ne do t'ju kontaktojmë brenda ditës.</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Emri dhe Mbiemri *</label>
+                                <input type="text" id="client-name" required placeholder="p.sh. Arben Krasniqi" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20">
+                            </div>
+                            <div>
+                                <label for="client-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Numri i Telefonit *</label>
+                                <input type="tel" id="client-phone" required placeholder="p.sh. 044 123 456" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-location" class="block text-sm font-semibold text-slate-700 mb-1.5">Lokacioni (Fshati / Lagjja)</label>
+                                <input type="text" id="client-location" placeholder="p.sh. Prizren, Arbana" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20">
+                            </div>
+                            <div>
+                                <label for="client-service" class="block text-sm font-semibold text-slate-700 mb-1.5">Shërbimi i Kërkuar</label>
+                                <select id="client-service" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20 bg-white">
+                                    <option value="Stiropor">Termoizolim me Stiropor</option>
+                                    <option value="Lesh Guri">Termoizolim me Lesh Guri</option>
+                                    <option value="Fasada Dekorative">Fasada Dekorative (Abrib/Sims)</option>
+                                    <option value="Knauf & Enterier">Punime të Brendshme (Knauf & Enterier)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="client-notes" class="block text-sm font-semibold text-slate-700 mb-1.5">Detaje shtesë (m² e përafërt, lloji i objektit)</label>
+                            <textarea id="client-notes" rows="3" placeholder="Shkruani këtu nëse keni matje të përafërta ose pyetje..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold rounded-xl shadow-lg transition text-base">
+                            Dërgo Kërkesën për Matje Falas
+                        </button>
+
+                        <div id="form-success-msg" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 mr-2.5 shrink-0"></i>
+                            <span>Faleminderit! Kërkesa juaj u regjistrua me sukses. Do t'ju kontaktojmë së shpejti.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-2 text-center sm:text-left">
+                <span id="footer-business-name" class="font-bold text-white uppercase">FASADA PRIZREN</span>
+                <span>—</span>
+                <span id="footer-tagline">Izolim Termik & Dekorativ</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <p class="text-sm">© 2026 Të gjitha të drejtat e rezervuara.</p>
+                <button type="button" onclick="openAdminTrigger()" class="text-xs text-slate-500 hover:text-terracotta-500 flex items-center space-x-1 transition">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>Paneli Admin</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal për Shikimin e Projektit -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+            <div class="relative h-64 sm:h-80 bg-slate-900">
+                <img id="modal-img" src="" alt="Projekti" class="w-full h-full object-cover">
+                <button onclick="closeProjectModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/80 text-white flex items-center justify-center hover:bg-slate-900 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8">
+                <span id="modal-cat" class="text-xs font-bold uppercase tracking-wider text-terracotta-600"></span>
+                <h3 id="modal-title" class="text-2xl font-bold text-slate-900 mt-1 mb-3"></h3>
+                <p id="modal-desc" class="text-slate-600 leading-relaxed mb-6"></p>
+                <div class="flex justify-end gap-3">
+                    <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50">Mbyll</button>
+                    <a href="#kontakti" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white font-semibold hover:bg-terracotta-600">Kërko Ofertë të Ngjashme</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 1. MODAL: HYRJA NË PANELIN E MENAXHIMIT (ADMIN LOGIN)     -->
+    <!-- ========================================================= -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl animate-fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-terracotta-500 flex items-center justify-center">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Hyrja e Administratorit</h3>
+                        <p class="text-xs text-slate-500">Paneli i Menaxhimit të Faqes</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLogin()" class="p-2 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label for="admin-password-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Fjalëkalimi</label>
+                    <input type="password" id="admin-password-input" required placeholder="Shkruani fjalëkalimin..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20">
+                    <p class="text-xs text-slate-400 mt-1.5">Fjalëkalimi fillestar: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-semibold">admin123</code></p>
+                </div>
+
+                <div id="admin-login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-3 rounded-xl border border-red-200">
+                    Fjalëkalimi është i gabuar. Ju lutem provoni përsëri.
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow transition">
+                    Hyr në Panel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. PANELI I MENAXHIMIT (ADMIN DASHBOARD OVERLAY)          -->
+    <!-- ========================================================= -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
+        <div class="bg-stone-50 rounded-3xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+            <!-- Header i Panelit -->
+            <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center shrink-0">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-terracotta-500 flex items-center justify-center">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg leading-tight">Paneli i Menaxhimit</h3>
+                        <p class="text-xs text-slate-400">Ndryshimet ruhen automatikisht në këtë pajisje</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-red-600/80 text-slate-200 hover:text-white transition">
+                        Dil
+                    </button>
+                    <button type="button" onclick="closeAdminDashboard()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Skedat (Tabs) -->
+            <div class="bg-white border-b border-slate-200 px-4 sm:px-6 flex overflow-x-auto space-x-2 shrink-0" id="admin-tabs">
+                <button data-tab="tab-settings" class="admin-tab-btn active-tab py-3.5 px-4 text-sm font-bold border-b-2 border-terracotta-500 text-terracotta-600 whitespace-nowrap flex items-center">
+                    <i data-lucide="building" class="w-4 h-4 mr-2"></i> Cilësimet & Kontakti
+                </button>
+                <button data-tab="tab-gallery" class="admin-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center">
+                    <i data-lucide="image-plus" class="w-4 h-4 mr-2"></i> Galeria & Fotot
+                </button>
+                <button data-tab="tab-prices" class="admin-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center">
+                    <i data-lucide="calculator" class="w-4 h-4 mr-2"></i> Çmimet e Kalkulatorit
+                </button>
+                <button data-tab="tab-backup" class="admin-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap flex items-center">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4 mr-2"></i> Ruaj & Rivendos
+                </button>
+            </div>
+
+            <!-- Përmbajtja e Skedave -->
+            <div class="p-5 sm:p-8 overflow-y-auto flex-1">
+                
+                <!-- Tab A: Cilësimet & Kontakti -->
+                <div id="tab-settings" class="admin-tab-content space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                        <h4 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Të Dhënat Kryesore të Biznesit</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Emri i Biznesit</label>
+                                <input type="text" id="adm-business-name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Nëntitulli (Tagline)</label>
+                                <input type="text" id="adm-tagline" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Numri i Telefonit (për Thirrje, WhatsApp, Viber)</label>
+                                <input type="text" id="adm-phone" placeholder="+383 44 123 456" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Email Adresa</label>
+                                <input type="email" id="adm-email" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Lokacioni</label>
+                                <input type="text" id="adm-location" placeholder="Prizren, Kosovë" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                        </div>
+
+                        <h4 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 pt-4">Siguria (Fjalëkalimi i Panelit)</h4>
+                        <div class="max-w-sm">
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Ndrysho Fjalëkalimin (lëre bosh nëse s'do ta ndryshosh)</label>
+                            <input type="password" id="adm-new-password" placeholder="Fjalëkalimi i ri..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500">
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="button" onclick="saveSettings()" class="px-6 py-3 bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold rounded-xl shadow transition flex items-center">
+                                <i data-lucide="save" class="w-4 h-4 mr-2"></i> Ruaj Cilësimet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab B: Galeria & Fotot -->
+                <div id="tab-gallery" class="admin-tab-content hidden space-y-6">
+                    <!-- Forma për Shtim të Projektit të Ri -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Shto Projekt / Foto të Re</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Titulli i Projektit *</label>
+                                <input type="text" id="new-proj-title" placeholder="p.sh. Fasadë me stiropor 12cm" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Kategoria</label>
+                                <select id="new-proj-category" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-terracotta-500">
+                                    <option value="Fasada">Fasada</option>
+                                    <option value="Dekor">Dekor</option>
+                                    <option value="Knauf & Enterier">Knauf & Enterier</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Përshkrim i shkurtër</label>
+                                <textarea id="new-proj-desc" rows="2" placeholder="Detaje rreth materialit, lokacionit..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Ngarko Foto nga Telefoni / Kompjuteri</label>
+                                <input type="file" id="new-proj-file" accept="image/*" class="w-full text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-white hover:file:bg-slate-800 cursor-pointer">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Ose Ngjit Link (URL) të Fotos</label>
+                                <input type="url" id="new-proj-url" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                        </div>
+                        <div class="pt-2">
+                            <button type="button" onclick="addProject()" class="px-6 py-3 bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold rounded-xl shadow transition flex items-center">
+                                <i data-lucide="plus" class="w-4 h-4 mr-2"></i> Shto në Galeri
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lista e Projekteve Ekzistuese -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="text-lg font-bold text-slate-900 mb-4">Projektet Ekzistuese (<span id="adm-proj-count">0</span>)</h4>
+                        <div id="adm-projects-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- Gjenerohet me JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab C: Çmimet e Kalkulatorit -->
+                <div id="tab-prices" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                        <h4 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Çmimet për metër katror (€/m²)</h4>
+                        <p class="text-sm text-slate-500">Ndryshimet këtu pasqyrohen menjëherë te kalkulatori interaktiv në faqen kryesore.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5" id="adm-prices-container">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Stiropor (€/m²)</label>
+                                <input type="number" id="adm-price-stiropor" min="1" step="0.5" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Lesh Guri (€/m²)</label>
+                                <input type="number" id="adm-price-leshguri" min="1" step="0.5" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Fasada Dekorative (€/m²)</label>
+                                <input type="number" id="adm-price-dekorative" min="1" step="0.5" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Knauf & Enterier (€/m²)</label>
+                                <input type="number" id="adm-price-knauf" min="1" step="0.5" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-terracotta-500">
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="button" onclick="savePrices()" class="px-6 py-3 bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold rounded-xl shadow transition flex items-center">
+                                <i data-lucide="save" class="w-4 h-4 mr-2"></i> Ruaj Çmimet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab D: Ruaj & Rivendos -->
+                <div id="tab-backup" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Rivendosja e Cilësimeve Fillestare</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Nëse dëshironi të ktheni emrin, numrin, çmimet dhe fotot shembull ashtu siç ishin në fillim (përfshirë fjalëkalimin <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">admin123</code>), klikoni butonin më poshtë.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button type="button" onclick="confirmResetModal()" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow transition flex items-center">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4 mr-2"></i> Rivendos në Fillim (Reset)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmimi për Reset (pa alert/confirm) -->
+    <div id="reset-confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-lg font-bold text-slate-900">Jeni të sigurt?</h4>
+            <p class="text-sm text-slate-600">Të gjitha ndryshimet e bëra (fotot e shtuara, numri dhe çmimet) do të kthehen në vlerat fillestare.</p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="document.getElementById('reset-confirm-modal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl border border-slate-200 font-semibold text-slate-700 hover:bg-slate-50">Anulo</button>
+                <button onclick="executeReset()" class="flex-1 py-2.5 rounded-xl bg-red-600 font-bold text-white hover:bg-red-700">Po, Rivendos</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- JavaScript Kryesor -->
+    <script>
+        // =========================================================
+        // 1. TË DHËNAT FILLESTARE (DEFAULT DATA) & LOCALSTORAGE
+        // =========================================================
+        const STORAGE_KEY = 'fasada_prizren_app_data_v1';
+
+        const DEFAULT_DATA = {
+            settings: {
+                businessName: 'FASADA PRIZREN',
+                tagline: 'Izolim Termik & Dekorativ',
+                phone: '+383 44 000 000',
+                email: 'info@fasadaprizren.com',
+                location: 'Prizren, Kosovë',
+                password: 'admin123'
+            },
+            prices: [
+                { id: 'stiropor', name: 'Stiropor', desc: 'EPS i bardhë/grafit + rrjetë', price: 18 },
+                { id: 'leshguri', name: 'Lesh Guri', desc: 'Izolim akustik & zjarrdurues', price: 26 },
+                { id: 'dekorative', name: 'Fasada Dekorative', desc: 'Abrib akrilik/silikonik & sims', price: 22 },
+                { id: 'knauf', name: 'Knauf & Enterier', desc: 'Tavane, glet, lyerje & LED', price: 15 }
+            ],
+            projects: [
+                {
+                    id: 1,
+                    title: 'Fasadë Termoizoluese & Sims',
+                    category: 'Fasada',
+                    desc: 'Termoizolim me stiropor grafit 10cm, suva akrilike me kokërr 1.5mm dhe korniza dekorative sims në të gjitha dritaret.',
+                    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                    id: 2,
+                    title: 'Tavan Knauf & Mur TV me LED',
+                    category: 'Knauf & Enterier',
+                    desc: 'Punim i tavanit të varur me gips Knauf, ndriçim i fshehur LED, reliev dekorativ dhe gletim e lyerje cilësore.',
+                    img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                    id: 3,
+                    title: 'Renovim & Dekorim i Fasadës',
+                    category: 'Dekor',
+                    desc: 'Pastrim i fasadës ekzistuese, sanim i dëmtimeve me rrjetë dhe ngjitës fleksibil, dhe lyerje me bojë silikonike.',
+                    img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'
+                }
+            ]
+        };
+
+        let appData = loadData();
+        let selectedServiceId = 'stiropor';
+        let activeFilter = 'all';
+        let isAdminLoggedIn = false;
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        settings: { ...DEFAULT_DATA.settings, ...parsed.settings },
+                        prices: Array.isArray(parsed.prices) && parsed.prices.length ? parsed.prices : DEFAULT_DATA.prices,
+                        projects: Array.isArray(parsed.projects) ? parsed.projects : DEFAULT_DATA.projects
+                    };
+                }
+            } catch (e) {
+                console.error('Gabim në leximin e localStorage:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                showToast('Memoria e shfletuesit është plot. Provoni foto më të vogla ose URL.', 'error');
+            }
+        }
+
+        // =========================================================
+        // 2. TOAST NOTIFICATION (Zëvendëson alert)
+        // =========================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'success' ? 'bg-emerald-600' : (type === 'error' ? 'bg-red-600' : 'bg-slate-800');
+            toast.className = `${bg} text-white px-5 py-3.5 rounded-xl shadow-xl text-sm font-semibold flex items-center space-x-2 animate-fade-in pointer-events-auto`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // =========================================================
+        // 3. PËRDITËSIMI I FAQES PUBLIKE (RENDER)
+        // =========================================================
+        function renderPublicSite() {
+            const s = appData.settings;
+            document.title = `${s.businessName} — ${s.tagline}`;
+            document.getElementById('site-business-name').textContent = s.businessName;
+            document.getElementById('site-tagline').textContent = s.tagline;
+            document.getElementById('footer-business-name').textContent = s.businessName;
+            document.getElementById('footer-tagline').textContent = s.tagline;
+            document.getElementById('site-location-text').textContent = s.location;
+            document.getElementById('hero-location-badge').textContent = `Shërbim Profesional në ${s.location}`;
+
+            // Përditësimi dinamik i numrit të telefonit, WhatsApp & Viber
+            const cleanPhone = s.phone.replace(/[^\d+]/g, '');
+            const waNumber = cleanPhone.replace('+', '');
+            const viberNumber = encodeURIComponent(cleanPhone);
+            const msg = encodeURIComponent(`Përshëndetje ${s.businessName}, jam i interesuar për një ofertë dhe matje falas.`);
+
+            const phoneLink = document.getElementById('site-phone-link');
+            phoneLink.textContent = s.phone;
+            phoneLink.href = `tel:${cleanPhone}`;
+
+            const emailLink = document.getElementById('site-email-link');
+            emailLink.textContent = s.email;
+            emailLink.href = `mailto:${s.email}`;
+
+            document.getElementById('btn-call').href = `tel:${cleanPhone}`;
+            document.getElementById('btn-whatsapp').href = `https://wa.me/${waNumber}?text=${msg}`;
+            document.getElementById('btn-viber').href = `viber://chat?number=${viberNumber}`;
+
+            renderCalculator();
+            renderGallery();
+            lucide.createIcons();
+        }
+
+        // Kalkulatori
+        function renderCalculator() {
+            const container = document.getElementById('service-options');
+            container.innerHTML = '';
+            appData.prices.forEach(item => {
+                const isActive = item.id === selectedServiceId;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `p-4 rounded-xl border-2 text-left transition ${isActive ? 'border-terracotta-500 bg-terracotta-500/15' : 'border-slate-700 bg-slate-850 hover:border-slate-500'}`;
+                btn.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-white text-sm">${item.name}</span>
+                        <span class="text-xs font-bold text-terracotta-500">€${item.price}/m²</span>
+                    </div>
+                    <span class="block text-xs text-slate-400 mt-1">${item.desc}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedServiceId = item.id;
+                    renderCalculator();
+                });
+                container.appendChild(btn);
+            });
+            updateCalculatorResult();
+        }
+
+        function updateCalculatorResult() {
+            const sqmInput = document.getElementById('sqm-input');
+            const sqm = Math.max(1, parseFloat(sqmInput.value) || 0);
+            const service = appData.prices.find(p => p.id === selectedServiceId) || appData.prices[0];
+            const total = Math.round(sqm * service.price);
+
+            document.getElementById('price-estimate').textContent = `€${total.toLocaleString('en-US')}`;
+            document.getElementById('price-per-sqm').textContent = `€${service.price} / m² × ${sqm} m² (${service.name})`;
+        }
+
+        document.getElementById('sqm-range').addEventListener('input', (e) => {
+            document.getElementById('sqm-input').value = e.target.value;
+            updateCalculatorResult();
+        });
+
+        document.getElementById('sqm-input').addEventListener('input', (e) => {
+            document.getElementById('sqm-range').value = Math.min(1000, Math.max(10, e.target.value || 10));
+            updateCalculatorResult();
+        });
+
+        document.getElementById('apply-calc-btn').addEventListener('click', () => {
+            const sqm = document.getElementById('sqm-input').value;
+            const est = document.getElementById('price-estimate').textContent;
+            const service = appData.prices.find(p => p.id === selectedServiceId) || appData.prices[0];
+            document.getElementById('client-service').value = service.name;
+            document.getElementById('client-notes').value = `Përshëndetje, kam llogaritur në kalkulator: ${service.name}, sipërfaqja rreth ${sqm} m² (Vlerësimi: ${est}). Dëshiroj matje falas në vendngjarje.`;
+            document.getElementById('kontakti').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Galeria Publike
+        function renderGallery() {
+            const grid = document.getElementById('portfolio-grid');
+            grid.innerHTML = '';
+
+            const filtered = activeFilter === 'all'
+                ? appData.projects
+                : appData.projects.filter(p => p.category === activeFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">Nuk ka projekte në këtë kategori për momentin.</div>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 group cursor-pointer hover:shadow-lg transition';
+                card.onclick = () => openProjectModal(p);
+                card.innerHTML = `
+                    <div class="relative h-60 overflow-hidden bg-slate-200">
+                        <img src="${p.img}" onerror="this.src='https://placehold.co/800x600/1e293b/ffffff?text=${encodeURIComponent(p.title)}'" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-lg">${p.category}</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-terracotta-600 transition">${p.title}</h3>
+                        <p class="text-sm text-slate-500 mt-1 line-clamp-2">${p.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtrat
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-slate-900', 'text-white');
+                    b.classList.add('bg-white', 'text-slate-700');
+                });
+                btn.classList.remove('bg-white', 'text-slate-700');
+                btn.classList.add('bg-slate-900', 'text-white');
+                activeFilter = btn.dataset.filter;
+                renderGallery();
+            });
+        });
+
+        function openProjectModal(p) {
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-cat').textContent = p.category;
+            document.getElementById('modal-desc').textContent = p.desc;
+            document.getElementById('modal-img').src = p.img;
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        // =========================================================
+        // 4. LOGJIKA E PANELIT TË MENAXHIMIT (ADMIN PANEL)
+        // =========================================================
+        function openAdminTrigger() {
+            if (isAdminLoggedIn) {
+                openAdminDashboard();
+            } else {
+                document.getElementById('admin-password-input').value = '';
+                document.getElementById('admin-login-error').classList.add('hidden');
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = document.getElementById('admin-password-input').value;
+            if (entered === appData.settings.password) {
+                isAdminLoggedIn = true;
+                closeAdminLogin();
+                openAdminDashboard();
+                showToast('Mirë se vini në Panelin e Menaxhimit!');
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        });
+
+        function openAdminDashboard() {
+            // Mbush fushat e Cilësimeve
+            document.getElementById('adm-business-name').value = appData.settings.businessName;
+            document.getElementById('adm-tagline').value = appData.settings.tagline;
+            document.getElementById('adm-phone').value = appData.settings.phone;
+            document.getElementById('adm-email').value = appData.settings.email;
+            document.getElementById('adm-location').value = appData.settings.location;
+            document.getElementById('adm-new-password').value = '';
+
+            // Mbush fushat e Çmimeve
+            const pMap = {
+                stiropor: 'adm-price-stiropor',
+                leshguri: 'adm-price-leshguri',
+                dekorative: 'adm-price-dekorative',
+                knauf: 'adm-price-knauf'
+            };
+            appData.prices.forEach(p => {
+                if (pMap[p.id]) document.getElementById(pMap[p.id]).value = p.price;
+            });
+
+            renderAdminProjectsList();
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard-modal').classList.add('hidden');
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            closeAdminDashboard();
+            showToast('Dolët me sukses nga Paneli Admin.', 'info');
+        }
+
+        // Kalimi mes skedave (Tabs)
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                    b.classList.remove('border-terracotta-500', 'text-terracotta-600');
+                    b.classList.add('border-transparent', 'text-slate-500');
+                });
+                btn.classList.remove('border-transparent', 'text-slate-500');
+                btn.classList.add('border-terracotta-500', 'text-terracotta-600');
+
+                document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+                document.getElementById(btn.dataset.tab).classList.remove('hidden');
+            });
+        });
+
+        // Ruajtja e Cilësimeve
+        function saveSettings() {
+            appData.settings.businessName = document.getElementById('adm-business-name').value.trim() || DEFAULT_DATA.settings.businessName;
+            appData.settings.tagline = document.getElementById('adm-tagline').value.trim() || DEFAULT_DATA.settings.tagline;
+            appData.settings.phone = document.getElementById('adm-phone').value.trim() || DEFAULT_DATA.settings.phone;
+            appData.settings.email = document.getElementById('adm-email').value.trim() || DEFAULT_DATA.settings.email;
+            appData.settings.location = document.getElementById('adm-location').value.trim() || DEFAULT_DATA.settings.location;
+
+            const newPass = document.getElementById('adm-new-password').value.trim();
+            if (newPass.length >= 4) {
+                appData.settings.password = newPass;
+                document.getElementById('adm-new-password').value = '';
+            }
+
+            saveData();
+            renderPublicSite();
+            showToast('Cilësimet dhe kontakti u ruajtën me sukses!');
+        }
+
+        // Ruajtja e Çmimeve
+        function savePrices() {
+            const pMap = {
+                stiropor: 'adm-price-stiropor',
+                leshguri: 'adm-price-leshguri',
+                dekorative: 'adm-price-dekorative',
+                knauf: 'adm-price-knauf'
+            };
+            appData.prices.forEach(p => {
+                const val = parseFloat(document.getElementById(pMap[p.id]).value);
+                if (!isNaN(val) && val > 0) p.price = val;
+            });
+            saveData();
+            renderPublicSite();
+            showToast('Çmimet e kalkulatorit u përditësuan!');
+        }
+
+        // Lista e Projekteve në Admin Panel
+        function renderAdminProjectsList() {
+            const container = document.getElementById('adm-projects-list');
+            document.getElementById('adm-proj-count').textContent = appData.projects.length;
+            container.innerHTML = '';
+
+            appData.projects.forEach(p => {
+                const item = document.createElement('div');
+                item.className = 'border border-slate-200 rounded-xl overflow-hidden bg-stone-50 flex flex-col justify-between';
+                item.innerHTML = `
+                    <div>
+                        <img src="${p.img}" onerror="this.src='https://placehold.co/400x300/334155/ffffff?text=Foto'" class="w-full h-32 object-cover">
+                        <div class="p-3">
+                            <span class="text-[10px] font-bold uppercase text-terracotta-600">${p.category}</span>
+                            <h5 class="font-bold text-sm text-slate-900 truncate">${p.title}</h5>
+                        </div>
+                    </div>
+                    <div class="px-3 pb-3">
+                        <button type="button" onclick="deleteProject(${p.id})" class="w-full py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition flex items-center justify-center">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5 mr-1"></i> Fshi
+                        </button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        // Shtimi i Projektit të Ri (me File Upload -> Base64 ose URL)
+        function addProject() {
+            const title = document.getElementById('new-proj-title').value.trim();
+            const category = document.getElementById('new-proj-category').value;
+            const desc = document.getElementById('new-proj-desc').value.trim() || 'Projekt i përfunduar me cilësi të lartë.';
+            const fileInput = document.getElementById('new-proj-file');
+            const urlInput = document.getElementById('new-proj-url').value.trim();
+
+            if (!title) {
+                showToast('Ju lutem shkruani titullin e projektit.', 'error');
+                return;
+            }
+
+            const finalizeAdd = (imgSrc) => {
+                appData.projects.unshift({
+                    id: Date.now(),
+                    title,
+                    category,
+                    desc,
+                    img: imgSrc
+                });
+                saveData();
+                renderAdminProjectsList();
+                renderGallery();
+
+                document.getElementById('new-proj-title').value = '';
+                document.getElementById('new-proj-desc').value = '';
+                document.getElementById('new-proj-file').value = '';
+                document.getElementById('new-proj-url').value = '';
+                showToast('Projekti i ri u shtua në galeri!');
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => finalizeAdd(e.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else if (urlInput) {
+                finalizeAdd(urlInput);
+            } else {
+                showToast('Zgjidhni një foto nga pajisja ose vendosni një link (URL).', 'error');
+            }
+        }
+
+        function deleteProject(id) {
+            appData.projects = appData.projects.filter(p => p.id !== id);
+            saveData();
+            renderAdminProjectsList();
+            renderGallery();
+            showToast('Projekti u fshi nga galeria.');
+        }
+
+        // Rivendosja në Fillim
+        function confirmResetModal() {
+            document.getElementById('reset-confirm-modal').classList.remove('hidden');
+        }
+
+        function executeReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            document.getElementById('reset-confirm-modal').classList.add('hidden');
+            openAdminDashboard();
+            renderPublicSite();
+            showToast('Të gjitha cilësimet u kthyen në gjendjen fillestare.');
+        }
+
+        // =========================================================
+        // 5. MENUJA MOBILE, SLIDER PARA/PAS & FORMULARI
+        // =========================================================
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Rrëshqitësi Para/Pas
+        const baSlider = document.getElementById('ba-slider');
+        const baBeforeBox = document.getElementById('ba-before-box');
+        const baBeforeImg = document.getElementById('ba-before-img');
+        const baHandle = document.getElementById('ba-handle');
+        let isDragging = false;
+
+        function setSliderWidth() {
+            if (baSlider && baBeforeImg) {
+                baBeforeImg.style.width = `${baSlider.offsetWidth}px`;
+            }
+        }
+        window.addEventListener('resize', setSliderWidth);
+        window.addEventListener('load', () => {
+            setSliderWidth();
+            renderPublicSite();
+        });
+
+        function moveSlider(clientX) {
+            const rect = baSlider.getBoundingClientRect();
+            let pos = ((clientX - rect.left) / rect.width) * 100;
+            pos = Math.max(5, Math.min(95, pos));
+            baBeforeBox.style.width = `${pos}%`;
+            baHandle.style.left = `${pos}%`;
+        }
+
+        baSlider.addEventListener('mousedown', () => isDragging = true);
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
+        baSlider.addEventListener('touchstart', () => isDragging = true, { passive: true });
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); }, { passive: true });
+
+        // Formulari i Kontaktit
+        document.getElementById('quote-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('form-success-msg');
+            msg.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => msg.classList.add('hidden'), 7000);
+        });
+    </script>
+</body>
+</html>
